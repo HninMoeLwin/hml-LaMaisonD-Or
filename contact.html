@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - La Maison D'Or</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">La Maison <span>D'Or</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="about.html">About</a
+      ><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a
+      ><a href="contact.html" class="active">Contact</a
+      ><a href="reservation.html">Reservation</a>
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1>
+          Get In
+          <span style="color: var(--primary); font-style: italic">Touch</span>
+        </h1>
+        <p>
+          We'd love to hear from you. Reach out for reservations, events, or
+          general inquiries.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info reveal">
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="info-text">
+                <h4>Visit Us</h4>
+                <p>123 Gourmet Street, Manhattan<br />New York, NY 10001</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="info-text">
+                <h4>Call Us</h4>
+                <p>+1 (555) 123-4567<br />+1 (555) 987-6543</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-envelope"></i></div>
+              <div class="info-text">
+                <h4>Email Us</h4>
+                <p>info@lamaisondor.com<br />reservations@lamaisondor.com</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-clock"></i></div>
+              <div class="info-text">
+                <h4>Working Hours</h4>
+                <p>Mon - Fri: 11am - 10pm<br />Sat - Sun: 10am - 11pm</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form reveal">
+            <h3 style="margin-bottom: 20px; font-size: 22px">Send a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label>Full Name</label
+                ><input type="text" required placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label
+                ><input type="email" required placeholder="john@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label
+                ><input type="tel" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div class="form-group">
+                <label>Your Message</label
+                ><textarea
+                  required
+                  placeholder="How can we help you?"
+                ></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+        <div class="map-container reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2!2d-73.98!3d40.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzAwLjAiTiA3M8KwNTgnNDguMCJX!5e0!3m2!1sen!2sus!4v1"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>La Maison <span>D'Or</span></h3>
+            <p>
+              A celebration of French culinary tradition and modern innovation.
+            </p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a
+              ><a href="#"><i class="fab fa-instagram"></i></a
+              ><a href="#"><i class="fab fa-twitter"></i></a
+              ><a href="#"
+                ><i class="fab [4/9/2026 12:05 AM] H M L: fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="menu.html">Our Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Opening Hours</h4>
+            <ul>
+              <li>Mon - Fri: 11am - 10pm</li>
+              <li>Saturday: 10am - 11pm</li>
+              <li>Sunday: 10am - 9pm</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NYC
+              </li>
+              <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@lamaisondor.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 La Maison D'Or. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="contact.js"></script>
+  </body>
+</html>

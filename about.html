@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - La Maison D'Or</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="about.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">La Maison <span>D'Or</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="about.html" class="active">About</a
+      ><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a
+      ><a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="container">
+        <h1>
+          About
+          <span style="color: var(--primary); font-style: italic">Us</span>
+        </h1>
+        <p>
+          Discover our story, our passion, and the people behind every
+          unforgettable dish.
+        </p>
+      </div>
+    </header>
+
+    <!-- Story -->
+    <section class="section story">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-images reveal">
+            <img
+              src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600"
+              alt="Chef cooking"
+              class="story-img-main"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400"
+              alt="Restaurant interior"
+              class="story-img-secondary"
+            />
+            <div class="experience-badge">
+              <span class="number" id="expCounter">25</span
+              ><span class="text">Years</span>
+            </div>
+          </div>
+          <div class="story-content reveal">
+            <span class="section-label">Our Story</span>
+            <h2
+              class="section-title"
+              style="text-align: left; margin-bottom: 18px"
+            >
+              A Legacy of Flavors
+            </h2>
+            <p>
+              Founded in 1998 by Chef Antoine Moreau, La Maison D'Or began as a
+              small family kitchen with a grand vision — to bring authentic
+              French cuisine to the heart of the city.
+            </p>
+            <p>
+              What started with just 12 tables has blossomed into one of the
+              most celebrated dining destinations. Every recipe is passed down
+              through generations, carefully preserved yet thoughtfully
+              reimagined for the modern palate.
+            </p>
+            <div class="story-signature">
+              <img
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=100"
+                alt="Chef Antoine"
+                class="signature-img"
+              />
+              <div class="signature-info">
+                <h4>Antoine Moreau</h4>
+                <span>Founder & Executive Chef</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal">
+            <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+            <div class="stat-number" data-target="150">0</div>
+            <div class="stat-label">Signature Dishes</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">Expert Chefs</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-icon"><i class="fas fa-award"></i></div>
+            <div class="stat-number" data-target="35">0</div>
+            <div class="stat-label">Awards Won</div>
+          </div>
+          <div class="stat-item reveal">
+            <div class="stat-icon"><i class="fas fa-smile"></i></div>
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">Happy Customers (K)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section values">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">What We Believe</span>
+          <h2 class="section-title">Our Core Values</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="values-grid">
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-leaf"></i></div>
+            <h3>Fresh Ingredients</h3>
+            <p>
+              We source only the finest organic ingredients from local farms and
+              trusted suppliers worldwide.
+            </p>
+          </div>
+
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-heart"></i></div>
+            <h3>Passion & Craft</h3>
+            <p>
+              Every dish is crafted with love. Our chefs blend traditional
+              techniques with modern culinary artistry.
+            </p>
+          </div>
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-glass-cheers"></i></div>
+            <h3>Unforgettable Experience</h3>
+            <p>
+              From the moment you walk in, we create an atmosphere of warmth,
+              elegance, and hospitality.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Our Journey</span>
+          <h2 class="section-title">Milestones</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">1998</span>
+              <h3>The Beginning</h3>
+              <p>
+                Chef Antoine opens a 12-table restaurant with a vision to
+                redefine French dining.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2005</span>
+              <h3>First Michelin Star</h3>
+              <p>
+                Our dedication earns us our first Michelin star, putting us on
+                the culinary world map.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2012</span>
+              <h3>Expansion</h3>
+              <p>
+                We expanded our space and opened a second location for more
+                guests.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2020</span>
+              <h3>Digital Shift</h3>
+              <p>
+                Launched farm-to-table delivery and virtual cooking classes.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-year">2025</span>
+              <h3>Sustainability Pledge</h3>
+              <p>Became 100% carbon-neutral with zero-waste operations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section team">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">The People</span>
+          <h2 class="section-title">Meet Our Team</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal">
+            <div class="team-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400"
+                alt="Chef Antoine"
+              />
+              <div class="team-overlay">
+                <a href="#"><i class="fab fa-facebook-f"></i></a
+                ><a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3>Antoine Moreau</h3>
+              <span>Executive Chef</span>
+            </div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=400"
+                alt="Sous Chef Maria"
+              />
+              <div class="team-overlay">
+                <a href="#"><i class="fab fa-facebook-f"></i></a
+                ><a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3>Maria Gonzalez</h3>
+              <span>Sous Chef</span>
+            </div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400"
+                alt="Manager James"
+              />
+              <div class="team-overlay">
+                <a href="#"><i class="fab fa-facebook-f"></i></a
+                ><a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3>James Mitchell</h3>
+              <span>Restaurant Manager</span>
+            </div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-img-wrapper">
+              <img
+                src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=400"
+                alt="Pastry Chef Sophie"
+              />
+              <div class="team-overlay">
+                <a href="#"><i class="fab fa-facebook-f"></i></a
+                ><a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3>Sophie Laurent</h3>
+              <span>Pastry Chef</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Experience Our Story?</h2>
+        <p>
+          Reserve your table today and let us take you on a culinary journey.
+        </p>
+        <a href="booking.html" class="cta-btn">Make a Reservation </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>La Maison <span>D'Or</span></h3>
+            <p>
+              A celebration of French culinary tradition and modern innovation.
+            </p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a
+              ><a href="#"><i class="fab fa-instagram"></i></a
+              ><a href="#"><i class="fab fa-twitter"></i></a
+              ><a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="menu.html">Our Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Opening Hours</h4>
+            <ul>
+              <li>Mon - Fri: 11am - 10pm</li>
+              <li>Saturday: 10am - 11pm</li>
+              <li>Sunday: 10am - 9pm</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NYC
+              </li>
+              <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@lamaisondor.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 La Maison D'Or. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="about.js"></script>
+  </body>
+</html>

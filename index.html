@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - La Maison D'Or</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">La Maison <span>D'Or</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html" class="active">Home</a><a href="about.html">About</a
+      ><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a
+      ><a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle" id="typewriter">Welcome to Fine Dining</p>
+        <h1 class="hero-title">Taste the <span>Art</span> of Flavor</h1>
+        <p class="hero-text">
+          Experience culinary perfection where every dish is a masterpiece,
+          every moment is cherished, and every guest is family.
+        </p>
+        <div class="hero-btns">
+          <a href="menu.html" class="btn btn-primary">Explore Menu</a
+          ><a href="booking.html" class="btn btn-outline">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Why Choose Us</span>
+          <h2 class="section-title">Our Promise to You</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+            <h3>Master Chefs</h3>
+            <p>
+              Award-winning culinary artists crafting dishes with passion and
+              precision.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+            <h3>Farm Fresh</h3>
+            <p>
+              Locally sourced, organic ingredients delivered daily for peak
+              freshness.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <i class="fas fa-wine-glass-alt"></i>
+            </div>
+            <h3>Curated Wines</h3>
+            <p>
+              An extensive collection of premium wines perfectly paired with
+              every course.
+            </p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon"><i class="fas fa-music"></i></div>
+            <h3>Live Ambiance</h3>
+            <p>
+              Sophisticated live music and elegant decor for unforgettable
+              evenings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Chef's Picks</span>
+          <h2 class="section-title">Most Loved Dishes</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="popular-grid">
+          <div class="dish-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"
+              alt="Steak"
+              class="dish-img"
+              data-badge="Bestseller"
+            />
+            <div class="dish-info">
+              <div class="dish-header">
+                <h3 class="dish-name">Wagyu Ribeye</h3>
+                <span class="dish-price">$68</span>
+              </div>
+              <p class="dish-desc">
+                Herb-crusted premium wagyu with truffle mash and red wine
+                reduction.
+              </p>
+            </div>
+          </div>
+          <div class="dish-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600"
+              alt="Pasta"
+              class="dish-img"
+              data-badge="New"
+            />
+            <div class="dish-info">
+              <div class="dish-header">
+                <h3 class="dish-name">Black Truffle Risotto</h3>
+                <span class="dish-price">$34</span>
+              </div>
+              <p class="dish-desc">
+                Creamy arborio rice with wild mushrooms, parmesan, and fresh
+                truffle shavings.
+              </p>
+            </div>
+          </div>
+          <div class="dish-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?w=600"
+              alt="Dessert"
+              class="dish-img"
+            />
+            <div class="dish-info">
+              <div class="dish-header">
+                <h3 class="dish-name">Classic Tiramisu</h3>
+                <span class="dish-price">$14</span>
+              </div>
+              <p class="dish-desc">
+                Espresso-soaked ladyfingers layered with mascarpone cream and
+                cocoa.
+              </p>
+            </div>
+          </div>
+        </div>
+        <a href="menu.html" class="btn btn-primary view-all-btn reveal"
+          >View Full Menu</a
+        >
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="section about-preview">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap reveal">
+            <img
+              src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=700"
+              alt="Our Restaurant"
+              class="about-img"
+            />
+            <div class="about-badge">
+              <span class="num">25+</span
+              ><span class="txt">Years of Excellence</span>
+            </div>
+          </div>
+          <div class="about-text reveal">
+            <span class="section-label">Our Story</span>
+            <h2 class="section-title" style="text-align: left">
+              Where Tradition Meets Innovation
+            </h2>
+            <h3>Crafting Memories Since 1998</h3>
+            <p>
+              Founded by Chef Antoine Moreau, La Maison D'Or began as a humble
+              kitchen with a bold dream. Today, it stands as a beacon of French
+              culinary artistry, blending time-honored recipes with modern
+              techniques.
+            </p>
+            <a href="about.html" class="btn btn-outline">Read Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Testimonials</span>
+          <h2 class="section-title">What Guests Say</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="testimonial-slider">
+          <div class="testimonial-slide active">
+            <div class="testimonial-quote">&ldquo;</div>
+            <p class="testimonial-text">
+              An absolutely extraordinary dining experience. The flavors,
+              ambiance, and service were all impeccable.
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"
+                alt="Sarah"
+              />
+              <div class="testimonial-author-info">
+                <h4>Sarah Williams</h4>
+                <span>Food Critic</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="testimonial-quote">&ldquo;</div>
+            <p class="testimonial-text">
+              We celebrated our anniversary here and it was magical. Chef
+              Antoine's tasting menu was unforgettable.
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100"
+                alt="Michael"
+              />
+              <div class="testimonial-author-info">
+                <h4>Michael Chen</h4>
+                <span>Loyal Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-slide">
+            <div class="testimonial-quote">&ldquo;</div>
+            <p class="testimonial-text">
+              From the warm greeting to the last bite of dessert, every moment
+              was perfection. Truly gold standard.
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100"
+                alt="Emily"
+              />
+              <div class="testimonial-author-info">
+                <h4>Emily Rodriguez</h4>
+                <span>Travel Blogger</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-dots" id="testimonialDots">
+          <span class="dot active" data-index="0"></span
+          ><span class="dot" data-index="1"></span
+          ><span class="dot" data-index="2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready for an Unforgettable Experience?</h2>
+        <p>
+          Reserve your table today and let us take you on a culinary journey.
+        </p>
+        <a href="booking.html" class="cta-btn">Make a Reservation</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>La Maison <span>D'Or</span></h3>
+            <p>
+              A celebration of French culinary tradition and modern innovation.
+              Join us for an unforgettable dining experience.
+            </p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a
+              ><a href="#"><i class="fab fa-instagram"></i></a
+              ><a href="#"><i class="fab fa-twitter"></i></a
+              ><a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="menu.html">Our Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Opening Hours</h4>
+            <ul>
+              <li>Mon - Fri: 11am - 10pm</li>
+              <li>Saturday: 10am - 11pm</li>
+              <li>Sunday: 10am - 9pm</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Gourmet Street,
+                [4/9/2026 12:17 AM] H M L: NYC
+              </li>
+              <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@lamaisondor.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 La Maison D'Or. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>

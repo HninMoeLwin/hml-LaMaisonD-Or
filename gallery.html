@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery - La Maison D'Or</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-logo">La Maison <span>D'Or</span></a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="menuOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a><a href="about.html">About</a
+      ><a href="menu.html">Menu</a
+      ><a href="gallery.html" class="active">Gallery</a
+      ><a href="contact.html">Contact</a>
+    </div>
+
+    <header class="page-header">
+      <div class="container">
+        <h1>
+          Our
+          <span style="color: var(--primary); font-style: italic">Gallery</span>
+        </h1>
+        <p>
+          A visual journey through our cuisine, ambiance, and memorable moments.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="gallery-filters reveal" id="galleryFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="food">Food</button>
+          <button class="filter-btn" data-filter="interior">Interior</button>
+          <button class="filter-btn" data-filter="events">Events</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item reveal" data-category="food">
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600"
+              alt="Dish"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="interior">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"
+              alt="Interior"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="food">
+            <img
+              src="https://media.istockphoto.com/id/1349067702/photo/greek-salad-with-vinaigrette-dressing-topped-with-grilled-chicken.jpg?b=1&s=612x612&w=0&k=20&c=YjTzKnQ3hi8Qj4G2HdKKrlq7qaVNgkKhlXDx-Yfa2UU="
+              alt="Salad"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="events">
+            <img
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600"
+              alt="Event"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="interior">
+            <img
+              src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600"
+              alt="Bar"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="food">
+            <img
+              src="https://images.pexels.com/photos/11663567/pexels-photo-11663567.jpeg"
+              alt="Dessert"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="events">
+            <img
+              src="https://images.pexels.com/photos/34723775/pexels-photo-34723775.jpeg"
+              alt="Private Dining"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="gallery-item reveal" data-category="interior">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
+              alt="Table"
+            />
+            <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+      <span class="close-lightbox">&times;</span
+      ><img src="" alt="Gallery Image" />
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>La Maison <span>D'Or</span></h3>
+            <p>
+              A celebration of French culinary tradition and modern innovation.
+            </p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a
+              ><a href="#"><i class="fab fa-instagram"></i></a
+              ><a href="#"
+                ><i class="fab [4/9/2026 12:06 AM] H M L: fa-twitter"></i></a
+              ><a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="menu.html">Our Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Opening Hours</h4>
+            <ul>
+              <li>Mon - Fri: 11am - 10pm</li>
+              <li>Saturday: 10am - 11pm</li>
+              <li>Sunday: 10am - 9pm</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, NYC
+              </li>
+              <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@lamaisondor.com</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 La Maison D'Or. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="gallery.js"></script>
+  </body>
+</html>

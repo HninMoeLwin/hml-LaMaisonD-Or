@@ -1,246 +1,146 @@
-// 1. Configuration & Element Selection
-// ========================================
-const elementIds = [
-  "hamburger",
-  "mobileNav",
-  "menuOverlay",
-  "navbar",
-  "typewriter",
-  "scrollTopBtn", // Added Scroll Button ID
-];
+document.addEventListener("DOMContentLoaded", () => {
+  // --- 1. Mobile Menu Toggle ---
+  const hamburger = document.getElementById("hamburger");
+  const mobileNav = document.getElementById("mobileNav");
+  const menuOverlay = document.getElementById("menuOverlay");
+  const navLinks = document.querySelectorAll(".mobile-nav a");
 
-const elements = elementIds.reduce((acc, id) => {
-  acc[id] = document.getElementById(id);
-  return acc;
-}, {});
-
-const { hamburger, mobileNav, menuOverlay, navbar, typewriter, scrollTopBtn } =
-  elements;
-
-const CONFIG = {
-  scroll: {
-    navbar: { threshold: 50, class: "scrolled" },
-    reveal: { offset: 100 },
-    topButton: { threshold: 300 }, // Show button after 300px scroll
-  },
-  slider: {
-    interval: 5000,
-    slideClass: "testimonial-slide",
-    dotClass: "dot",
-    activeClass: "active",
-  },
-  typewriter: {
-    delay: 80,
-    startDelay: 500,
-  },
-};
-
-// Query Elements
-const revealElements = Array.from(document.querySelectorAll(".reveal"));
-const navLinks = Array.from(mobileNav?.querySelectorAll("a") || []);
-const slides = Array.from(document.querySelectorAll(CONFIG.slider.slideClass));
-const dots = Array.from(document.querySelectorAll(CONFIG.slider.dotClass));
-
-// ========================================
-// 2. Menu Toggle Functionality
-// ========================================
-function toggleMenu() {
-  const isOpen = mobileNav?.classList.contains("open");
-
-  const togglePairs = [
-    { el: mobileNav, className: "open" },
-    { el: menuOverlay, className: "open" },
-    { el: hamburger, className: "active" },
-  ];
-
-  togglePairs.forEach(({ el, className }) => {
-    el?.classList.toggle(className);
-  });
-
-  document.body.style.overflow = isOpen ? "" : "hidden";
-}
-
-const menuTriggers = [hamburger, menuOverlay].filter(Boolean);
-menuTriggers.forEach((el) => el?.addEventListener("click", toggleMenu));
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    if (mobileNav?.classList.contains("open")) toggleMenu();
-  });
-});
-
-// ========================================
-// 3. Scroll Effects (Navbar, Reveal, Top Button)
-// ========================================
-function handleScrollEffects() {
-  const scrollY = window.scrollY;
-
-  // 1. Navbar Effect
-  if (navbar) {
-    const { threshold, class: className } = CONFIG.scroll.navbar;
-    navbar.classList.toggle(className, scrollY > threshold);
+  function toggleMenu() {
+    hamburger.classList.toggle("active");
+    mobileNav.classList.toggle("open");
+    menuOverlay.classList.toggle("open");
+    document.body.style.overflow = mobileNav.classList.contains("open")
+      ? "hidden"
+      : "";
   }
 
-  // 2. Reveal Animations
-  const { offset } = CONFIG.scroll.reveal;
-  revealElements.forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight - offset) {
-      el.classList.add("active");
+  if (hamburger) {
+    hamburger.addEventListener("click", toggleMenu);
+    menuOverlay.addEventListener("click", toggleMenu);
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (mobileNav.classList.contains("open")) toggleMenu();
+      });
+    });
+  }
+
+  // --- 2. Navbar Scroll Effect ---
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
     }
   });
 
-  // 3. Scroll to Top Button Visibility
+  // --- 3. Scroll Reveal Animation ---
+  const revealElements = document.querySelectorAll(".reveal");
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    revealElements.forEach((el) => {
+      if (el.getBoundingClientRect().top < windowHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+  };
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+
+  // --- 4. Scroll to Top Button ---
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
   if (scrollTopBtn) {
-    const { threshold } = CONFIG.scroll.topButton;
-    if (scrollY > threshold) {
-      scrollTopBtn.classList.add("show");
-    } else {
-      scrollTopBtn.classList.remove("show");
-    }
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.classList.toggle("show", window.scrollY > 300);
+    });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
-}
 
-window.addEventListener("scroll", handleScrollEffects);
-window.addEventListener("load", handleScrollEffects);
+  // --- 5. TESTIMONIAL SLIDER (FIXED) ---
+  const slides = document.querySelectorAll(".testimonial-slide");
+  const dots = document.querySelectorAll(".dot");
+  let currentSlide = 0;
+  let slideInterval;
 
-// ========================================
-// 4. Scroll to Top Action
-// ========================================
-if (scrollTopBtn) {
-  scrollTopBtn.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  });
-}
+  function showSlide(index) {
+    slides.forEach((s) => s.classList.remove("active"));
+    dots.forEach((d) => d.classList.remove("active"));
 
-// ========================================
-// 5. Testimonial Slider Module
-// ========================================
-const SliderModule = (() => {
-  let current = 0;
-  let autoSlideInterval;
+    if (index >= slides.length) currentSlide = 0;
+    else if (index < 0) currentSlide = slides.length - 1;
+    else currentSlide = index;
 
-  const { interval, activeClass } = CONFIG.slider;
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+  }
 
-  const showSlide = (index) => {
-    [slides, dots].forEach((collection) => {
-      collection.forEach((el) => el.classList.remove(activeClass));
-    });
-    slides[index]?.classList.add(activeClass);
-    dots[index]?.classList.add(activeClass);
-    current = index;
-  };
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+  function startSlideTimer() {
+    slideInterval = setInterval(nextSlide, 5000);
+  }
+  function stopSlideTimer() {
+    clearInterval(slideInterval);
+  }
 
-  const next = () => showSlide((current + 1) % slides.length);
-  const prev = () => showSlide((current - 1 + slides.length) % slides.length);
-
-  const startAuto = () => {
-    if (autoSlideInterval) clearInterval(autoSlideInterval);
-    autoSlideInterval = setInterval(next, interval);
-  };
-
-  const stopAuto = () => {
-    if (autoSlideInterval) {
-      clearInterval(autoSlideInterval);
-      autoSlideInterval = null;
-    }
-  };
-  const init = () => {
+  if (slides.length > 0 && dots.length > 0) {
+    // Dot click events
     dots.forEach((dot, index) => {
       dot.addEventListener("click", () => {
+        stopSlideTimer();
         showSlide(index);
-        stopAuto();
-        startAuto();
+        startSlideTimer();
       });
     });
 
-    // Swipe Support
-    let touchStartX = 0;
-    let touchEndX = 0;
+    // Swipe support
+    let touchStartX = 0,
+      touchEndX = 0;
+    const sliderContainer = document.querySelector(".testimonial-slider");
 
-    const handleTouchStart = (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    };
-
-    const handleTouchEnd = (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 50) {
-        diff > 0 ? next() : prev();
-        stopAuto();
-        startAuto();
-      }
-    };
-
-    if (slides.length > 0) {
-      slides[0].addEventListener("touchstart", handleTouchStart);
-      slides[0].addEventListener("touchend", handleTouchEnd);
+    if (sliderContainer) {
+      sliderContainer.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+          stopSlideTimer();
+        },
+        { passive: true },
+      );
+      sliderContainer.addEventListener(
+        "touchend",
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 50) {
+            diff > 0 ? nextSlide() : showSlide(currentSlide - 1);
+          }
+          startSlideTimer();
+        },
+        { passive: true },
+      );
 
       // Pause on hover
-      const sliderContainer = slides[0].parentElement;
-      sliderContainer?.addEventListener("mouseenter", stopAuto);
-      sliderContainer?.addEventListener("mouseleave", startAuto);
+      sliderContainer.addEventListener("mouseenter", stopSlideTimer);
+      sliderContainer.addEventListener("mouseleave", startSlideTimer);
     }
 
-    startAuto();
-  };
+    startSlideTimer();
+  }
 
-  return { init, next, prev, showSlide, startAuto, stopAuto };
-})();
-
-if (slides.length > 0 && dots.length > 0) {
-  SliderModule.init();
-}
-
-// ========================================
-// 6. Typewriter Effect Module
-// ========================================
-const TypewriterModule = (() => {
-  let charIndex = 0;
-  let timeoutId;
-
-  const type = (element, text, config, callback) => {
-    const { delay } = config;
-    if (charIndex < text.length) {
-      element.textContent += text.charAt(charIndex++);
-      timeoutId = setTimeout(
-        () => type(element, text, config, callback),
-        delay,
-      );
-    } else {
-      callback?.();
+  // --- 6. Typewriter Effect ---
+  const typewriterElement = document.getElementById("typewriter");
+  if (typewriterElement) {
+    const text = typewriterElement.textContent;
+    typewriterElement.textContent = "";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        typewriterElement.textContent += text.charAt(i++);
+        setTimeout(typeWriter, 80);
+      }
     }
-  };
-
-  const clear = () => {
-    if (timeoutId) clearTimeout(timeoutId);
-    charIndex = 0;
-  };
-
-  const init = (element, options = {}) => {
-    if (!element) return;
-    const config = { ...CONFIG.typewriter, ...options };
-    const originalText = element.textContent;
-    element.textContent = "";
-
-    const start = () => {
-      clear();
-      type(element, originalText, config, options.onComplete);
-    };
-
-    setTimeout(start, config.startDelay);
-    return { clear, restart: start };
-  };
-
-  return { init };
-})();
-
-window.addEventListener("load", () => {
-  if (typewriter) {
-    TypewriterModule.init(typewriter, {
-      onComplete: () => console.log("Typing complete! ✨"),
-    });
+    setTimeout(typeWriter, 500);
   }
 });

@@ -413,7 +413,7 @@ img {
   transform: translateY(0);
 }
 
-/* 🔼 Scroll to Top Button */
+/*  Scroll to Top Button */
 .scroll-top {
   position: fixed;
   bottom: 30px;

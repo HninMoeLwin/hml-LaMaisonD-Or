@@ -559,9 +559,7 @@ img {
   transform: scale(1.1);
 }
 
-/* ================================
-   📱 RESPONSIVE MEDIA QUERIES
-   ================================ */
+/* RESPONSIVE MEDIA QUERIES */
 
 /* Tablet & Small Desktop */
 @media (max-width: 992px) {

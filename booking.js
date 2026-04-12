@@ -1,39 +1,88 @@
-const hamburger = document.getElementById("hamburger"),
-  mobileNav = document.getElementById("mobileNav"),
-  menuOverlay = document.getElementById("menuOverlay");
+//  Configuration Arrays
+const menuElements = ["hamburger", "mobileNav", "menuOverlay"].map((id) =>
+  document.getElementById(id),
+);
+const [hamburger, mobileNav, menuOverlay] = menuElements;
+
+const scrollConfigs = [
+  { id: "navbar", threshold: 50, class: "scrolled" },
+  { id: "scrollTopBtn", threshold: 400, class: "show" },
+];
+
+const revealElements = Array.from(document.querySelectorAll(".reveal"));
+const navLinks = Array.from(mobileNav?.querySelectorAll("a") || []);
+
+// Menu Toggle Function
 function toggleMenu() {
-  const open = mobileNav.classList.contains("open");
-  mobileNav.classList.toggle("open");
-  menuOverlay.classList.toggle("open");
-  hamburger.classList.toggle("active");
-  document.body.style.overflow = open ? "" : "hidden";
+  const isOpen = mobileNav?.classList.contains("open");
+
+  // Array နဲ့ class တွေကို toggle လုပ်
+  [mobileNav, menuOverlay, hamburger].forEach((el) => {
+    el?.classList.toggle("open") || el?.classList.toggle("active");
+  });
+
+  // body overflow ကို condition နဲ့ တွက်
+  document.body.style.overflow = isOpen ? "" : "hidden";
 }
-hamburger.addEventListener("click", toggleMenu);
-menuOverlay.addEventListener("click", toggleMenu);
-mobileNav.querySelectorAll("a").forEach((l) =>
-  l.addEventListener("click", () => {
-    if (mobileNav.classList.contains("open")) toggleMenu();
-  }),
-);
-window.addEventListener("scroll", () =>
-  document
-    .getElementById("navbar")
-    .classList.toggle("scrolled", window.scrollY > 50),
-);
-document.querySelectorAll(".reveal").forEach((el) =>
-  window.addEventListener("scroll", () => {
-    if (el.getBoundingClientRect().top < window.innerHeight - 100)
+
+//  Event Listeners ကို Array နဲ့ စုပြီး တပ်
+const menuTriggers = [hamburger, menuOverlay].filter((el) => el);
+menuTriggers.forEach((el) => el?.addEventListener("click", toggleMenu));
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    if (mobileNav?.classList.contains("open")) toggleMenu();
+  });
+});
+
+//  Scroll Effects ကို Array နဲ့ Manage လုပ်
+function handleScrollEffects() {
+  scrollConfigs.forEach((config) => {
+    const element = document.getElementById(config.id);
+    if (element) {
+      const shouldAdd = window.scrollY > config.threshold;
+      element.classList.toggle(config.class, shouldAdd);
+    }
+  });
+
+  // Reveal Animation
+  revealElements.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
       el.classList.add("active");
-  }),
-);
-window.addEventListener("load", () =>
-  document.querySelectorAll(".reveal").forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight - 100)
+    }
+  });
+}
+
+// Scroll Event ကို တစ်ခုတည်း သုံးပြီး အားလုံးကို Manage လုပ်
+window.addEventListener("scroll", handleScrollEffects);
+
+// Load Event မှာလည်း reveal စစ်
+window.addEventListener("load", () => {
+  revealElements.forEach((el) => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
       el.classList.add("active");
-  }),
-);
-document.getElementById("reservationForm").addEventListener("submit", (e) => {
+    }
+  });
+});
+
+//  Form Submit Handler
+const reservationForm = document.getElementById("reservationForm");
+reservationForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   alert("Reservation Request Sent! Check your email for confirmation.");
   e.target.reset();
+});
+
+//  Scroll to Top Button
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+scrollTopBtn?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ⌨ Keyboard Support (Home key)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Home") {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 });

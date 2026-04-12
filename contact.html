@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact Us - La Maison D'Or</title>
+    <title>Contact | La Maison D'Or</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="contact.css" />
   </head>
-  <body>
+  <body style="overflow-x: hidden; max-width: 100vw">
     <!-- Navbar -->
     <nav class="navbar" id="navbar">
       <div class="container">
@@ -35,8 +35,7 @@
     <div class="mobile-nav" id="mobileNav">
       <a href="index.html">Home</a><a href="about.html">About</a
       ><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a
-      ><a href="contact.html" class="active">Contact</a
-      ><a href="reservation.html">Reservation</a>
+      ><a href="contact.html" class="active">Contact</a>
     </div>
 
     <header class="page-header">
@@ -58,21 +57,21 @@
           <div class="contact-info reveal">
             <div class="info-card">
               <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-              <div class="info-text">
+              <div class="info-text" style="text-align: center">
                 <h4>Visit Us</h4>
                 <p>123 Gourmet Street, Manhattan<br />New York, NY 10001</p>
               </div>
             </div>
             <div class="info-card">
               <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
-              <div class="info-text">
+              <div class="info-text" style="text-align: center">
                 <h4>Call Us</h4>
                 <p>+1 (555) 123-4567<br />+1 (555) 987-6543</p>
               </div>
             </div>
             <div class="info-card">
               <div class="info-icon"><i class="fas fa-envelope"></i></div>
-              <div class="info-text">
+              <div class="info-text" style="text-align: center">
                 <h4>Email Us</h4>
                 <p>info@lamaisondor.com<br />reservations@lamaisondor.com</p>
               </div>
@@ -89,20 +88,20 @@
             <h3 style="margin-bottom: 20px; font-size: 22px">Send a Message</h3>
             <form id="contactForm">
               <div class="form-group">
-                <label>Full Name</label
-                ><input type="text" required placeholder="John Doe" />
+                <label>Full Name</label>
+                <input type="text" required placeholder="John Doe" />
               </div>
               <div class="form-group">
-                <label>Email Address</label
-                ><input type="email" required placeholder="john@example.com" />
+                <label>Email Address</label>
+                <input type="email" required placeholder="john@example.com" />
               </div>
               <div class="form-group">
-                <label>Phone Number</label
-                ><input type="tel" placeholder="+1 (555) 000-0000" />
+                [4/12/2026 1:39 AM] H M L: <label>Phone Number</label>
+                <input type="tel" placeholder="+1 (555) 000-0000" />
               </div>
               <div class="form-group">
-                <label>Your Message</label
-                ><textarea
+                <label>Your Message</label>
+                <textarea
                   required
                   placeholder="How can we help you?"
                 ></textarea>
@@ -133,12 +132,10 @@
               A celebration of French culinary tradition and modern innovation.
             </p>
             <div class="footer-social">
-              <a href="#"><i class="fab fa-facebook-f"></i></a
-              ><a href="#"><i class="fab fa-instagram"></i></a
-              ><a href="#"><i class="fab fa-twitter"></i></a
-              ><a href="#"
-                ><i class="fab [4/9/2026 12:05 AM] H M L: fa-youtube"></i
-              ></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
             </div>
           </div>
           <div class="footer-col">
@@ -174,6 +171,11 @@
         </div>
       </div>
     </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" class="scroll-top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="contact.js"></script>
   </body>

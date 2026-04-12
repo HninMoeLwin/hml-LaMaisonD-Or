@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reservation - La Maison D'Or</title>
+    <title>Reservation | La Maison D'Or</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
@@ -31,14 +31,20 @@
         </div>
       </div>
     </nav>
+
+    <!-- Mobile Menu -->
     <div class="mobile-menu-overlay" id="menuOverlay"></div>
     <div class="mobile-nav" id="mobileNav">
-      <a href="index.html">Home</a><a href="about.html">About</a
-      ><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a
-      ><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="reservation.html" class="active">Reservation</a>
     </div>
 
-    <header class="page-header">
+    <!-- Page Header -->
+    <header class="page-header" id="top">
       <div class="container">
         <h1>
           Book a
@@ -51,27 +57,29 @@
       </div>
     </header>
 
+    <!-- Reservation Section -->
     <section class="section">
       <div class="container">
         <div class="reservation-container reveal">
           <form id="reservationForm">
             <div class="form-row">
               <div class="form-group">
-                <label>Full Name</label
-                ><input type="text" required placeholder="John Doe" />
+                <label>Full Name</label>
+                <input type="text" required placeholder="John Doe" />
               </div>
               <div class="form-group">
-                <label>Phone Number</label
-                ><input type="tel" required placeholder="+1 (555) 000-0000" />
+                <label>Phone Number</label>
+                <input type="tel" required placeholder="+1 (555) 000-0000" />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Date</label><input type="date" required />
+                <label>Date</label>
+                <input type="date" required />
               </div>
               <div class="form-group">
-                <label>Time</label
-                ><select required>
+                <label>Time</label>
+                <select required>
                   <option value="">Select Time</option>
                   <option>12:00 PM</option>
                   <option>01:00 PM</option>
@@ -84,8 +92,8 @@
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Guests</label
-                ><select required>
+                <label>Guests</label>
+                <select required>
                   <option value="">Number of Guests</option>
                   <option>1 Person</option>
                   <option>2 People</option>
@@ -95,8 +103,8 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Seating Preference</label
-                ><select>
+                <label>Seating Preference</label>
+                <select>
                   <option>No Preference</option>
                   <option>Indoor</option>
                   <option>Outdoor Patio</option>
@@ -105,8 +113,8 @@
               </div>
             </div>
             <div class="form-group">
-              <label>Special Requests</label
-              ><textarea
+              <label>Special Requests</label>
+              <textarea
                 placeholder="Allergies, celebrations, dietary needs..."
               ></textarea>
             </div>
@@ -127,6 +135,7 @@
       </div>
     </section>
 
+    <!-- Footer -->
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
@@ -136,10 +145,10 @@
               A celebration of French culinary tradition and modern innovation.
             </p>
             <div class="footer-social">
-              <a href="#"><i class="fab fa-facebook-f"></i></a
-              ><a href="#"><i class="fab fa-instagram"></i></a
-              ><a href="#"><i class="fab fa-twitter"></i></a
-              ><a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
             </div>
           </div>
           <div class="footer-col">
@@ -175,6 +184,14 @@
         </div>
       </div>
     </footer>
+
+    <!-- 🔼 Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" title="Back to Top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
     <script src="booking.js"></script>
   </body>
 </html>
+`
